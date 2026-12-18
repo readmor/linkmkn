@@ -1,6 +1,6 @@
 # Link Makina website
 
-Static website for Link Makina, served at https://linkmach.com via GitHub Pages.
+Static website for Link Makina, served at https://www.linkmkn.com via GitHub Pages.
 
 - `index.html`: English
 - `tr.html`: Turkish

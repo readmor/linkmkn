@@ -46,6 +46,6 @@ form.addEventListener('submit', e => {
     '',
     d.get('message')
   ].join('\n');
-  window.location.href = `mailto:info@linkmach.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = `mailto:info@linkmkn.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   note.textContent = L.done;
 });
