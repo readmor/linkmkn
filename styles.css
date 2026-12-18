@@ -172,23 +172,11 @@ p { margin: 0 0 1em; }
 /* Contact */
 .contact { background: var(--navy); color: #DCE6EF; }
 .contact h2 { color: #fff; }
-.contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
-.contact-list { list-style: none; padding: 0; margin: 2em 0 0; }
+.contact-grid > div { max-width: 860px; }
+.contact-list { list-style: none; padding: 0; margin: 2em 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 32px; }
 .contact-list li { padding: .7em 0; border-bottom: 1px solid rgba(255,255,255,.12); }
 .contact-list span { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: #8FA6BC; }
 .contact-list a { color: #fff; text-decoration: none; font-weight: 600; }
-.contact-form { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 32px; display: grid; gap: 14px; }
-.contact-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.contact-form label { display: grid; gap: 6px; font-size: .88rem; font-weight: 600; color: var(--navy); }
-.contact-form input, .contact-form select, .contact-form textarea {
-  font: inherit; font-weight: 400; padding: .7em .9em; border: 1px solid #CBD5DF; border-radius: 8px; width: 100%;
-  background: #fff; color: var(--ink);
-}
-.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
-  outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(46,158,91,.18);
-}
-.contact-form .btn { justify-self: start; }
-.form-note { margin: 0; font-size: .9rem; color: var(--green-dark); min-height: 1.2em; }
 
 /* Footer */
 .site-footer { background: #0D2238; color: #A9BACB; padding: 56px 0 24px; font-size: .92rem; }
@@ -226,6 +214,4 @@ p { margin: 0 0 1em; }
 }
 @media (max-width: 600px) {
   .section { padding: 64px 0; }
-  .why-grid, .product-list, .product-list.two, .contact-form .row, .footer-grid { grid-template-columns: 1fr; }
-  .contact-form { padding: 22px; }
-}
+  .why-grid, .product-list, .product-list.two,   }
