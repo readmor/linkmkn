@@ -24,28 +24,52 @@ if ('IntersectionObserver' in window) {
   revealTargets.forEach(el => { el.classList.add('reveal'); io.observe(el); });
 }
 
-// Contact form: opens the visitor's email app with the message filled in.
-// Replace with a form service or backend endpoint when the site goes live.
+// Contact form: sends submissions by email through FormSubmit (formsubmit.co).
+// The first submission triggers a one-time activation email to the address below.
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/sukru@linkmakine.com';
 const form = document.getElementById('contact-form');
 const note = document.getElementById('form-note');
-form.addEventListener('submit', e => {
+const tr = document.documentElement.lang === 'tr';
+const L = tr
+  ? { subj: 'Web sitesi talebi', sending: 'Gönderiliyor…',
+      done: 'Teşekkürler! Mesajınız bize ulaştı, en kısa sürede dönüş yapacağız.',
+      fail: 'Mesaj gönderilemedi. Lütfen daha sonra tekrar deneyin veya bize doğrudan e-posta gönderin.' }
+  : { subj: 'Website enquiry', sending: 'Sending…',
+      done: 'Thank you! Your message has been sent and we will get back to you soon.',
+      fail: 'Sorry, the message could not be sent. Please try again later or email us directly.' };
+form.addEventListener('submit', async e => {
   e.preventDefault();
   const d = new FormData(form);
-  const tr = document.documentElement.lang === 'tr';
-  const L = tr
-    ? { subj: 'Web sitesi talebi', name: 'Ad Soyad', company: 'Firma', email: 'E-posta', phone: 'Telefon',
-        done: 'Teşekkürler! E-posta uygulamanız mesajınız hazır olarak açılacaktır.' }
-    : { subj: 'Website enquiry', name: 'Name', company: 'Company', email: 'Email', phone: 'Phone',
-        done: 'Thank you! Your email app should now open with your message ready to send.' };
-  const subject = `${L.subj}: ${d.get('topic')}`;
-  const body = [
-    `${L.name}: ${d.get('name')}`,
-    `${L.company}: ${d.get('company') || '-'}`,
-    `${L.email}: ${d.get('email')}`,
-    `${L.phone}: ${d.get('phone') || '-'}`,
-    '',
-    d.get('message')
-  ].join('\n');
-  window.location.href = `mailto:info@linkmkn.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  note.textContent = L.done;
+  if (d.get('_honey')) return; // bot trap
+  const btn = form.querySelector('button[type=submit]');
+  btn.disabled = true;
+  note.style.color = '';
+  note.textContent = L.sending;
+  const payload = {
+    name: d.get('name'),
+    company: d.get('company') || '-',
+    email: d.get('email'),
+    phone: d.get('phone') || '-',
+    topic: d.get('topic'),
+    message: d.get('message'),
+    language: tr ? 'Türkçe' : 'English',
+    _subject: `${L.subj}: ${d.get('topic')} (${d.get('name')})`,
+    _template: 'table'
+  };
+  try {
+    const res = await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
+    note.textContent = L.done;
+    form.reset();
+  } catch (err) {
+    note.style.color = '#B42318';
+    note.textContent = L.fail;
+  } finally {
+    btn.disabled = false;
+  }
 });
