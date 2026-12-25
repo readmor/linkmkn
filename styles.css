@@ -276,3 +276,6 @@ p { margin: 0 0 1em; }
 .gallery figure.wide { grid-column: span 2; aspect-ratio: auto; }
 .gallery figure.wide img { position: absolute; inset: 0; }
 @media (max-width: 960px) { .gallery figure.wide { aspect-ratio: 2 / 1; } }
+.product-list.four { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 40px; }
+@media (max-width: 960px) { .product-list.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .product-list.four { grid-template-columns: 1fr; } }
